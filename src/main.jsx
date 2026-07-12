@@ -1,49 +1,26 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route, Link, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
 
-function Home() {
-  return <h1>Home Page</h1>
-}
-
-function About() {
-  return (
-    <div>
-      <h1>About Page</h1>
-      <nav>
-        <Link to="/about/ceo">Ceo</Link>
-      </nav>
-      <Outlet />
-    </div>
-  )
-}
-
-function Contact() {
-  return <h1>Contact Page</h1>
-}
-
-function AboutCeo() {
-  return <h2>About / Ceo</h2>
+function Info() {
+  const {name} = useParams();
+  return <h1>저는 {name} 입니다.</h1>
 }
 
 function App() {
   return (
     <BrowserRouter>
-      {/* Navigation */}
       <nav>
-        <Link to="/">홈</Link> | {" "}
-        <Link to="/about">회사소개</Link> | {" "}
-        <Link to="/contact">문의하기</Link> |
+        <Link to='/customer/홍길동'>홍길동</Link> | {" "}
+        <Link to='/customer/김철수'>김철수</Link> | {" "}
+        <Link to='/customer/정숙'>정숙</Link>
       </nav>
-      {/* Routes */}
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />}>
-          <Route path="ceo" element={<AboutCeo />} />
-        </Route>
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/customer/:name" element={<Info />} />
       </Routes>
     </BrowserRouter>
   )
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(
+  <App />
+)
