@@ -1,13 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
-
-const navLinkStyles = ({isActive}) => ( {
-    color: isActive ? '#007bff' : '#333',
-    textDecoration: isActive ? 'none' : 'underline',
-    fontWeight: isActive ? 'bold' : 'normal',
-    padding: '5px 10px'
-  }
-)
+import "./NavBar.css"
 
 function Home() {
   return <h1>Home Page</h1>
@@ -25,10 +18,15 @@ function App() {
   return (
     <BrowserRouter>
       {/* Navigation */}
+      {/* <nav>
+        <NavLink to="/">홈</NavLink> | {" "}
+        <NavLink to="/about">회사소개</NavLink> | {" "}
+        <NavLink to="/contact">문의하기</NavLink> |
+      </nav> */}
       <nav>
-        <NavLink to="/" style={navLinkStyles}>홈</NavLink> | {" "}
-        <NavLink to="/about" style={navLinkStyles}>회사소개</NavLink> | {" "}
-        <NavLink to="/contact" style={navLinkStyles}>문의하기</NavLink> |
+        <NavLink to="/" className={({isActive}) => (isActive ? "active-link" : "inactive-link")}>홈</NavLink> | {" "}
+        <NavLink to="/about" className={({isActive}) => (isActive ? "active-link" : "inactive-link")}>회사소개</NavLink> | {" "}
+        <NavLink to="/contact" className={({isActive}) => (isActive ? "active-link" : "inactive-link")}>문의하기</NavLink> |
       </nav>
       {/* Routes */}
       <Routes>
