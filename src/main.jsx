@@ -1,21 +1,40 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 
-function Info() {
-  const {name} = useParams();
-  return <h1>저는 {name} 입니다.</h1>
+const navLinkStyles = ({isActive}) => ( {
+    color: isActive ? '#007bff' : '#333',
+    textDecoration: isActive ? 'none' : 'underline',
+    fontWeight: isActive ? 'bold' : 'normal',
+    padding: '5px 10px'
+  }
+)
+
+function Home() {
+  return <h1>Home Page</h1>
+}
+
+function About() {
+  return <h1>About Page</h1>
+}
+
+function Contact() {
+  return <h1>Contact Page</h1>
 }
 
 function App() {
   return (
     <BrowserRouter>
+      {/* Navigation */}
       <nav>
-        <Link to='/customer/홍길동'>홍길동</Link> | {" "}
-        <Link to='/customer/김철수'>김철수</Link> | {" "}
-        <Link to='/customer/정숙'>정숙</Link>
+        <NavLink to="/" style={navLinkStyles}>홈</NavLink> | {" "}
+        <NavLink to="/about" style={navLinkStyles}>회사소개</NavLink> | {" "}
+        <NavLink to="/contact" style={navLinkStyles}>문의하기</NavLink> |
       </nav>
+      {/* Routes */}
       <Routes>
-        <Route path="/customer/:name" element={<Info />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>
   )
