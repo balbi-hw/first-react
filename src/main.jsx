@@ -2,26 +2,40 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 function App() {
+  const [flower, setFlower] = useState({});
+  // flower 객체 최초 생성, setFlower 와 flower 는 연결되어 있음
 
-  const [myFlower, setMyFlower] = useState("무궁홖꽃");
-
-  const handleChange = ( e ) => {
-    setMyFlower(e.target.value);
-    alert(e.target.value);
+  const handleChange = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setFlower( values => ( {...values, [name]: value} ) );
+    // values 는 previous Flower 의 속성,
+    // { previousFlowerAttribute, [name]: value }
   }
 
   return (
     <form>
-      <select value={myFlower} onChange={handleChange}>
-      {/* <select value="민들레" onChange={handleChange}> */}
-        <option value="장미꽃">장미꽃</option>
-        <option value="국화">국화</option>
-        <option value="민들레">민들레</option>
-      </select>
+      Color : <input 
+      type="text" 
+      name="color"
+      value={flower.color}
+      onChange={handleChange}
+      // handleChange 가 호출되며
+      // flower.color ( flower.${name} ) 에 value 할당
+      // flower.color = value
+      // 기존의 flower.previousColor 는 덮어씌워짐
+      />
+       Kind : <input 
+       type="text"
+       name="kind"
+       value={flower.kind}
+       onChange={handleChange}
+       />
+       <p>{flower.color} {flower.kind}</p>
     </form>
-  );
-};
+  )
+}
 
 createRoot(document.getElementById('root')).render(
   <App />
-);
+)
