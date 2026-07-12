@@ -1,47 +1,24 @@
 import { createRoot } from "react-dom/client";
+import styles from './Button.module.css'
 
-// 3.
-// import './style1.css'
-
-// 4.
-import styles from './style1.module.css';
-
-function App() {
-
-  // 2.
-  // const style1 = {
-  //   color: "white",
-  //   backgroundColor: "red",
-  //   padding: "5px"
-  // }
-
+function Button() {
   return (
-    // 1.
-    // <>
-    //   <h1 style={{ color: "blue" }}>Inline Style1</h1>
-    //   <p>리액트 기초</p>
-    // </>
+    <div>
+      <button className={styles.btn}>My button</button>
 
-    // 2.
-    // <>
-    //   <h1 style={style1}>Inline Style2</h1>
-    //   <p>리액트 기초</p>
-    // </>
+      <button className={`${styles.btn} ${styles.primary}`}>My button</button>
+      <button className={`${styles.btn} ${styles.secondary}`}>My button</button>
 
-    // 3.
-    // <>
-    //   <h1>Inline Style</h1>
-    //   <p>리액트 기초</p>
-    // </>
+      {/* Adopt composes */}
+      <button className={styles.primary}>My button</button>
+      <button className={styles.secondary}>My button</button>
 
-    // 4.
-    <>
-      <h1 className={styles.title}>Inline Style</h1>
-      <p>리액트 기초</p>
-    </>
+      {/* Global Class */}
+      <h1 className="myheader">타티티</h1>
+    </div>
   )
 }
 
 createRoot(document.getElementById('root')).render(
-  <App />
+  <Button />
 )
