@@ -3,27 +3,20 @@ import { createRoot } from "react-dom/client";
 
 function App() {
 
-  const [name, setName] = useState("");
+  const [myText, setMyText] = useState("");
 
   function handleChange(e) {
-    setName(e.target.value);
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    alert(name);
+    setMyText(e.target.value);
   }
 
   return (
-    <form onSubmit={handleSubmit
-    }>
-      <label>이름 입력 : </label>
-      <input 
-        type="text" 
-        value={name} 
-        onChange={handleChange} 
+    <form>
+      <label>값을 입력 : </label>
+      <textarea
+        value={myText}
+        onChange={handleChange}
       />
-      <input type="submit" />
+      <p>입력 텍스트 : {myText}</p>
     </form>
   );
 };
