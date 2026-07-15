@@ -1,43 +1,24 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
-const expensiveCalculation = (num) => {
-  console.log("계산중...")
-  for (let i = 0; i < 300000000; i ++) {
-    num += 1;
-  }
+function Home() {
+  const [data, setData] = useState(null);
 
-  return num;
-}
-
-function App() {
-  const [count, setCount] = useState(0);
-  const [todos, setTodos] = useState([]);
-  const calculation = useMemo(() => expensiveCalculation(count), [count]);
-
-  const increment = () => {
-    setCount((c) => c + 1)
-  };
-  const addTodo = () => {
-    setTodos((t) => [...t, "새 할일"])
-  };
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/todos")
+    .then((res) => res.json())
+    .then((data) => setData(data));
+  }, []);
 
   return (
-    <div>
-      <div>
-        <h2>나의 할일 (with useMemo)</h2>
-        {todos.map((todo, index) => {
-          return <p key={index}>{todo}</p>
-        })}
-        <button onClick={addTodo}>할일 추가</button>
-      </div>
-      <hr />
-      <div>
-        Count : {count} <button onClick={increment}> + </button>
-      </div>
-    </div>
+    <>
+      {data &&
+        data.map((item) => {
+          return <p key={item.id}>{item.title}</p>
+        })
+      }
+    </>
   )
-
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<Home/>)
