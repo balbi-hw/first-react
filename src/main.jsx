@@ -1,22 +1,19 @@
-import { useState, useRef, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
 function App() {
   const [inputValue, setInputValue] = useState("");
-  const [renderValue, setRenderValue] = useState(0);
-  let cnt = 0;
-  const count = useRef(0);
+  const a = useRef();
 
   useEffect(() => {
-    console.log(count.current)
-    count.current = count.current + 1;
-  });
+    a.current = inputValue;
+  }, [inputValue])
 
   return (
     <>
-      <p>값을 입력하세요.</p>
-      <input type="text" value={inputValue} onChange={(e) => setInputValue(e.target.value)} />
-      <p>렌더링 횟수 : {count.current}</p>
+      <input type="text" value={inputValue} ref={a} onChange={(e) => setInputValue(e.target.value)}/>
+      <h2>현재 값 : {inputValue}</h2>
+      <h2>직전 값 : {a.current}</h2>
     </>
   )
 }
