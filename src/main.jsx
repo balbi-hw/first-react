@@ -1,22 +1,43 @@
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
-function Counter() {
+const expensiveCalculation = (num) => {
+  console.log("계산중...")
+  for (let i = 0; i < 300000000; i ++) {
+    num += 1;
+  }
+
+  return num;
+}
+
+function App() {
   const [count, setCount] = useState(0);
+  const [todos, setTodos] = useState([]);
+  const calculation = expensiveCalculation(count);
 
-  const handleClick = useCallback(() => {
-    // setCount(count + 1)  // 안 됨
-    setCount(prev => prev + 1);
-  }, []);
-
-  console.log("컴포 렌더링");
+  const increment = () => {
+    setCount((c) => c + 1)
+  };
+  const addTodo = () => {
+    setTodos((t) => [...t, "새 할일"])
+  };
 
   return (
     <div>
-      <h1>Coujnt : {count}</h1>
-      <button onClick={handleClick}>+1 증가</button>
+      <div>
+        <h2>나의 할일 (without useMemo)</h2>
+        {todos.map((todo, index) => {
+          return <p key={index}>{todo}</p>
+        })}
+        <button onClick={addTodo}>할일 추가</button>
+      </div>
+      <hr />
+      <div>
+        Count : {count} <button onClick={increment}> + </button>
+      </div>
     </div>
   )
+
 }
 
-createRoot(document.getElementById('root')).render(<Counter />)
+createRoot(document.getElementById('root')).render(<App />)
