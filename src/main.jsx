@@ -1,40 +1,24 @@
-import { useState, createContext, useContext } from "react";
+import { useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
-const UserContext = createContext();
+function App() {
+  const [inputValue, setInputValue] = useState("");
+  const [renderValue, setRenderValue] = useState(0);
+  let cnt = 0;
+  const count = useRef(0);
 
-function Conponent1() {
-  const [user, setUser] = useState('linux');
+  useEffect(() => {
+    console.log(count.current)
+    count.current = count.current + 1;
+  });
 
   return (
     <>
-    <UserContext.Provider value={user}>
-      <h1>{`안녕 나는 ${user}`}</h1>
-      <Conponent2 />
-    </UserContext.Provider>
-    </>
-  );
-}
-
-function Conponent2() {
-  return (
-    <>
-      <h1>Component2</h1>
-      <Component3 />
+      <p>값을 입력하세요.</p>
+      <input type="text" value={inputValue} onChange={(e) => setInputValue(e.target.value)} />
+      <p>렌더링 횟수 : {count.current}</p>
     </>
   )
 }
 
-function Component3 () {
-  const user = useContext(UserContext);
-  return (
-    <>
-    <h1>Component3</h1>
-    <h2>{`hello ${user} agin !`}</h2>
-    </>
-  )
-}
-
-createRoot(document.getElementById('root')).render(
-  <Conponent1 />
-)
+createRoot(document.getElementById('root')).render(<App />)
