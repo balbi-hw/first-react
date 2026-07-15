@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 
 const expensiveCalculation = (num) => {
@@ -13,7 +13,7 @@ const expensiveCalculation = (num) => {
 function App() {
   const [count, setCount] = useState(0);
   const [todos, setTodos] = useState([]);
-  const calculation = expensiveCalculation(count);
+  const calculation = useMemo(() => expensiveCalculation(count), [count]);
 
   const increment = () => {
     setCount((c) => c + 1)
@@ -25,7 +25,7 @@ function App() {
   return (
     <div>
       <div>
-        <h2>나의 할일 (without useMemo)</h2>
+        <h2>나의 할일 (with useMemo)</h2>
         {todos.map((todo, index) => {
           return <p key={index}>{todo}</p>
         })}
